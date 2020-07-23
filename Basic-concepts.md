@@ -1,4 +1,7 @@
 <div align="justify">
+
+<img align="right" width=440 src="https://github.com/wecarelab/LoRa/blob/master/.corporate_resources/Logos/largo_V9_sin_fondo.png" />
+
 LoRa is a wireless technology just like WiFi or Bluetooth and the most important features compared to other technologies are:
 
 * Interference tolerance.
