@@ -1,4 +1,6 @@
+<div align="justify">
 LoRa is a wireless technology just like WiFi or Bluetooth and the most important features compared to other technologies are:
+
 * Interference tolerance.
 * Low consumption.
 * Long range, in ideal conditions more than 20 km.
@@ -7,24 +9,25 @@ LoRa is a wireless technology just like WiFi or Bluetooth and the most important
 * It uses a type of modulation patented by Semtech called Chirp Spread Spectrum or CSS.
 
 Note that LoRa and LoRaWan are not the same, LoraWAN is a network protocol that uses LoRa technology. LoRaWAN is a type of low power, wide area network (LPWAN). The main components of LoRaWAN are the gateways and the nodes:
+
 * Gateway: receives and sends information  to the different nodes.
 * Nodes: are the final devices that send and receive information to one or several Gateways.
 
 In addition to the features inherited from LoRa , LoRaWAN adds some more:
 
-- Secure two-way connections.
-- Interoperability of the various LoRaWAN networks worldwide (optional).
-- More than 50.000 modes can be connected in a single network.
+* Secure two-way connections.
+* Interoperability of the various LoRaWAN networks worldwide (optional).
+* More than 50.000 modes can be connected in a single network.
 
 The following image shows the information flow of the different elements in a LoRaWAN implementation. In this scheme you can see that the nodes can communicate with the final server fully encrypted. The Gateway simply acts as an intermediary between the different nodes and the server manages the information of the nodes.
 
-![LoRa_comunication](/res/images/LoRa_communication.svg)
+![LoRa_comunication](https://github.com/wecarelab/LoRa/blob/master/res/images/LoRa_communication.svg)
 
-<img align="right" width=250 src="/res/images/NetworkTopologies.svg" /> Other networks use a mesh network architecture. In a mesh, individual end nodes send information from other nodes to increase the communication range and size of the network. While this increases distance, it also adds complexity, reduces network capacity, and reduces battery life, since the nodes receive and send information from other nodes that is probably irrelevant to them. Star architecture makes the most sense for preserving battery life when long-range connectivity can be achieved.
+<img align="right" width=250 src="https://github.com/wecarelab/LoRa/blob/master/res/images/NetworkTopologies.svg" /> Other networks use a mesh network architecture. In a mesh, individual end nodes send information from other nodes to increase the communication range and size of the network. While this increases distance, it also adds complexity, reduces network capacity, and reduces battery life, since the nodes receive and send information from other nodes that is probably irrelevant to them. Star architecture makes the most sense for preserving battery life when long-range connectivity can be achieved.
 
 In a LoRaWAN network the nodes are not associated with a specific Gateway. Instead, data transmitted by one node can be received by multiple gateways. Each Gateway will send the received packet from the end node to the network cloud/server. The complexity is transferred to the network server, which manages the network and will filter out redundant packets received, perform security checks, etc. If a node is mobile or is moving there is no need to manage the transition from one Gateway to another as the server will take care of discarding duplicates and managing the information. In the following image you can see the architecture of LoRaWAN.
 
-![LoRa_network_architecture](/res/images/LoRa_network_architecture.png)
+![LoRa_network_architecture](https://github.com/wecarelab/LoRa/blob/master/res/images/LoRa_network_architecture.png)
 
 A very important aspect when using LoRa is the regulations that limit its use. In the case of the European Union this is established according to the frequency used:
 
@@ -62,4 +65,6 @@ Although European Union legislation allows 1% of the time, the different clouds/
 Depending on the application to be implemented you can use this type of network or create your own. In this case and given that the limitations of the different clouds/servers are excessive to be able to experiment with LoRa, it has been decided to use a local MQTT server.
 
 MQTT( Message Queuing Telemetry Transport) is a M2M (machine-to-machine) communication protocol. The MQTT protocol defines two types of network entities: a broker and multiple clients. A MQTT broker is a server that receives all the messages from the clients and then routes them to the appropriate destination clients. A MQTT client is any device that executes a MQTT library and connects to a MQTT broker through a network. The MQTT protocol is organized based on a hierarchy of topics. Customers can act in two different ways: which send messages to the different topics or who subscribe to the different topics.
-In our case the MQTT server will act as a cloud server, where the nodes will publish different messages in the MQTT broker and a computer with a MQTT client will receive this data to store it in a file.At the moment no security is implemented since the main objective is to understand the different concepts and implementations of LoRa.
+In our case the MQTT server will act as a cloud server, where the nodes will publish different messages in the MQTT broker and a computer with a MQTT client will receive this data to store it in a file. At the moment no security is implemented since the main objective is to understand the different concepts and implementations of LoRa.
+
+</div>
